@@ -13,7 +13,7 @@ from pygoattracker import constants as C
 from pygoattracker import typed as T
 from pygoattracker.canonical import canonical_song
 from pygoattracker.model import PlayPattern, Repeat, Transpose
-from pysidtracker import NTSC_CLOCK_HZ, PAL_CLOCK_HZ, SidImage, find_format
+from pysidtracker import SidImage, find_format
 from pysidtracker.wrap import count_entries
 from pysidtracker.playspec.tv import TVError
 from pysidtracker.playspec.player import SpecPlayer
@@ -43,6 +43,7 @@ from unitracker_grammar.document import (
 from unitracker_grammar import code as asm
 from unitracker_grammar.expr import canonical
 
+from unitracker.clock import CYCLES, NTSC_CLOCK_HZ, PAL_CLOCK_HZ
 from unitracker.lift import cli, invariants
 from unitracker.lift.gt2code import ROUTINES, STATE
 from unitracker.lift import gt2tables, gt2wrap
@@ -50,7 +51,6 @@ from unitracker.lift.shared import Names, Reference, Refusal, calls_of, cells_of
 from unitracker.lift.shared import spec_played
 from unitracker.lift.shared import meta_text, note_name, rests
 
-CYCLES = {PAL_CLOCK_HZ: 19656, NTSC_CLOCK_HZ: 17095}
 PRE = 2
 ORDER = ("events", "ctrl", "read", "pulse", "filter", "freq", "pw", "cut")
 FREQ = (T.PortamentoUp, T.PortamentoDown, T.TonePortamento, T.Vibrato)

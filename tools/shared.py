@@ -7,8 +7,8 @@ import hashlib
 import re
 from pathlib import Path
 
+from pypsid import SidFormatError, parse_sid_header
 from pysidtracker import find_format
-from pysidtracker.header import parse_sid_header
 from pysidtracker.jobs import imap
 from pysidtracker.errors import SidError
 
@@ -49,7 +49,7 @@ def multi_sid(raw: bytes) -> bool:
         if find_format(raw).name != "goattracker2":
             return False
         voices = core_of_sid(raw).build.voices or ()
-    except SidError:
+    except (SidError, SidFormatError):
         return False
     return len(voices) > 3 or any(off is not None and off >= 0x20 for off in voices)
 

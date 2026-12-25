@@ -13,7 +13,8 @@ from pymusicassembler.formats import MUSIC_ASSEMBLER, Tune
 from pymusicassembler.model import ArpeggioRow
 from pymusicassembler.model import Instrument as ModelInstrument
 from pymusicassembler.model import InstrumentEvent, NoteEvent
-from pysidtracker import NTSC_CLOCK_HZ, PAL_CLOCK_HZ, find_format, parse_sid_header
+from pypsid import parse_sid_header
+from pysidtracker import find_format
 from pysidtracker.playspec.player import SpecPlayer
 from unitracker_grammar import code as asm
 from unitracker_grammar.document import (
@@ -40,6 +41,7 @@ from unitracker_grammar.document import (
 from unitracker_grammar.expr import canonical
 from unitracker_grammar.model import Env
 
+from unitracker.clock import CYCLES
 from unitracker.lift import cli, invariants
 from unitracker.lift.invariants import Origin
 from unitracker.lift.macode import ROUTINES, STATE
@@ -50,7 +52,6 @@ from unitracker.lift.shared import spec_played
 from unitracker.lift.shared import lifted_text, meta_text, note_name
 
 __all__ = ["Core", "Divergence", "LiftError", "Refusal", "core_of_sid", "core_of_song", "lift"]
-CYCLES = {PAL_CLOCK_HZ: 19656, NTSC_CLOCK_HZ: 17095}
 CHECK = 4000
 VOICES = MA.VOICES
 SID = 0xD400
