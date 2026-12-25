@@ -8,7 +8,8 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 import numpy as np
-from pysidtracker import NTSC_CLOCK_HZ, PAL_CLOCK_HZ, SidImage, find_format, parse_sid_header
+from pypsid import parse_sid_header
+from pysidtracker import SidImage, find_format
 from pysidtracker.cadence import cadence_info
 from pysidtracker.errors import SidParseError
 from pysidtracker.notes import frequency
@@ -41,11 +42,11 @@ from unitracker_grammar.expr import canonical
 from unitracker_player.compiler import load as load_song
 from unitracker_player.player import Player
 
+from unitracker.clock import CYCLES, NTSC_CLOCK_HZ, PAL_CLOCK_HZ
 from unitracker.lift import cli, invariants, swcode
 from unitracker.lift.shared import Names, Reference, Refusal, cells_of, lifted_text
 from unitracker.lift.shared import meta_text, note_name, rests, spec_played
 
-CYCLES = {PAL_CLOCK_HZ: 19656, NTSC_CLOCK_HZ: 17095}
 PRE = 2
 CHECK = 20000
 LIMIT = 1 << 17

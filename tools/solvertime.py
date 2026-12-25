@@ -22,7 +22,7 @@ def solve(init, frames, horizon: int) -> dict:
     masks = S.order_masks(tl, horizon)
     notes = S.hard_restarts(tl, 39566, horizon)
     seconds = time.process_time() - begin
-    music = (frames[-1][0] - frames[0][0]) / mm.PAL.clock_hz + 19656 / mm.PAL.clock_hz
+    music = (frames[-1][0] - frames[0][0] + mm.PAL.cycles_per_frame) / mm.PAL.clock_hz
     return {
         "frames": len(frames),
         "cases": sum(n for n, _ in masks.values()),

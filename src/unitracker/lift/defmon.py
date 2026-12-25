@@ -13,7 +13,7 @@ from pydefmon import DefmonError, DefmonSong, Tune
 from pydefmon.spec import VOICE_STRIDE, build_facts, player_bases, spec
 from pydefmon._layout import STREAMS
 from pydefmon.tune import Jump
-from pysidtracker import NTSC_CLOCK_HZ, PAL_CLOCK_HZ, SidImage, find_format
+from pysidtracker import SidImage, find_format
 from pysidtracker.cadence import cadence_info
 from pysidtracker.errors import SidParseError
 from pysidtracker.formats import SidFormatError
@@ -40,13 +40,13 @@ from unitracker_grammar.document import (
 )
 from unitracker_grammar.expr import canonical
 
+from unitracker.clock import CYCLES, NTSC_CLOCK_HZ, PAL_CLOCK_HZ
 from unitracker.lift import cli, invariants
 from unitracker.lift.dmcode import ROUTINES, STATE
 from unitracker.lift.shared import Names, Reference, Refusal, cells_of, lifted_text
 from unitracker.lift.shared import spec_played
 from unitracker.lift.shared import meta_text, note_name, rests
 
-CYCLES = {PAL_CLOCK_HZ: 19656, NTSC_CLOCK_HZ: 17095}
 MINIMUM = 20000
 MAX_DELAY = 15
 SPAN = 1 << 16

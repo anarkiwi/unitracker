@@ -45,11 +45,11 @@ def hard_restart_lines(recs: list, settle: int) -> list:  # pylint: disable=too-
     """Per player: the note-ons by whole frames of hard restart (gate off, release 0) before
     their frame, settled or not, and how many of each the AD and SR values written meanwhile
     leave identical (checked where the hard restart began within the last four frames)."""
+    by, top = defaultdict(Counter), -(-settle // mm.PAL.cycles_per_frame)
     lines = [
         f"  hard restart: gate off and SR release 0; settled from {settle} cycles "
-        f"({-(-settle // 19656)} PAL frames) before the note's frame whatever came before"
+        f"({top} PAL frames) before the note's frame whatever came before"
     ]
-    by, top = defaultdict(Counter), -(-settle // 19656)
     for r in recs:
         for settled, frames, kept, n in r.get("hr", {}).get("notes", []):
             by[r.get("player", "")][(settled, min(frames, top), kept)] += n

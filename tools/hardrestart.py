@@ -14,13 +14,14 @@ from pathlib import Path
 import numpy as np
 from pysidtracker.jobs import deadline
 from pysidtracker.oracle import register_grid
+from vagrant_moses.memmap import NTSC, PAL
 
 import shared
 
 VOICE, CTRL, AD, SR = 7, 4, 5, 6
 GATE, TEST = 0x01, 0x08
 WRAP = 1 << 15
-CYCLES = {"PAL": 63 * 312, "NTSC": 65 * 263}
+CYCLES = {"PAL": PAL.cycles_per_frame, "NTSC": NTSC.cycles_per_frame}
 CLASSES = ("classic", "ad-only", "sr-only", "test-bit", "gate-off", "none")
 RESTARTS = CLASSES[:4]
 FEATURES = ("gate_off", "test", "ad_lowered", "sr_lowered", "ad_zero", "sr_zero", "rate_safe")
