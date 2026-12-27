@@ -37,3 +37,12 @@ jobs:
       - run: pylint src
       - run: pylint --disable=missing-function-docstring tests tools
       - run: pytest -n auto --cov=unitracker --cov-fail-under=85
+  ci:
+    if: always()
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
