@@ -8,7 +8,7 @@ import sys
 import time
 
 from tqdm import tqdm
-from vagrant_moses import memmap as mm
+from retrochipmap.c64 import PAL
 from vagrant_moses import sidorder as S
 
 import shared
@@ -18,11 +18,11 @@ import writeorder as W
 def solve(init, frames, horizon: int) -> dict:
     """The solver's seconds on a captured stream and the music's seconds."""
     begin = time.process_time()
-    tl = S.Timeline(init, frames, mm.PAL.clock_hz)
+    tl = S.Timeline(init, frames, PAL.clock_hz)
     masks = S.order_masks(tl, horizon)
     notes = S.hard_restarts(tl, 39566, horizon)
     seconds = time.process_time() - begin
-    music = (frames[-1][0] - frames[0][0] + mm.PAL.cycles_per_frame) / mm.PAL.clock_hz
+    music = (frames[-1][0] - frames[0][0] + PAL.cycles_per_frame) / PAL.clock_hz
     return {
         "frames": len(frames),
         "cases": sum(n for n, _ in masks.values()),

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from pysidtracker.jobs import deadline
 from pysidtracker.oracle import register_grid
-from vagrant_moses.memmap import NTSC, PAL
+from retrochipmap.c64 import NTSC, PAL
 
 import shared
 

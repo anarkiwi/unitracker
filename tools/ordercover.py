@@ -9,7 +9,7 @@ import sys
 from collections import Counter, defaultdict
 
 from pysidtracker.jobs import deadline
-from vagrant_moses import memmap as mm
+from retrochipmap.c64 import PAL
 from vagrant_moses import sidorder as S
 
 import shared
@@ -45,7 +45,7 @@ def hard_restart_lines(recs: list, settle: int) -> list:  # pylint: disable=too-
     """Per player: the note-ons by whole frames of hard restart (gate off, release 0) before
     their frame, settled or not, and how many of each the AD and SR values written meanwhile
     leave identical (checked where the hard restart began within the last four frames)."""
-    by, top = defaultdict(Counter), -(-settle // mm.PAL.cycles_per_frame)
+    by, top = defaultdict(Counter), -(-settle // PAL.cycles_per_frame)
     lines = [
         f"  hard restart: gate off and SR release 0; settled from {settle} cycles "
         f"({top} PAL frames) before the note's frame whatever came before"
@@ -104,7 +104,7 @@ def main(argv=None) -> int:
     ap.add_argument("--horizon", type=int, default=10, help="frames compared from each case")
     ap.add_argument("--most", type=int, default=4, help="largest cover searched")
     args = ap.parse_args(argv)
-    args.settle = S.settle_cycles(mm.PAL.clock_hz)
+    args.settle = S.settle_cycles(PAL.clock_hz)
     rows = shared.rows(args.sources, args.player)
     tasks = [(r, args.hvsc, args) for r in rows]
     recs = shared.run_corpus(timed, rows, tasks, args.jobs, args.out)
