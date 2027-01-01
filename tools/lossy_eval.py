@@ -16,10 +16,9 @@ from tqdm import tqdm
 from unitracker_grammar import PAL_HZ
 from unitracker_grammar.document import read
 
+from unitracker.clock import CYCLES
 from unitracker.optimiser import lossy, optimise
 from unitracker.optimiser.guarantee import grid
-
-CYCLES = 19656
 
 
 def wav(text: str, ticks: int, clock: tuple, dst: Path) -> Path:
@@ -53,7 +52,7 @@ def evaluate(path: Path, ticks: int, tolerances: dict, wavs: Path | None, second
         f"| {errors or '-'} |"
     )
     if wavs is not None:
-        clock = read(text).header.clock or (CYCLES, PAL_HZ)
+        clock = read(text).header.clock or (CYCLES[PAL_HZ], PAL_HZ)
         frames = int(seconds * (clock[1] or PAL_HZ) / clock[0])
         wav(text, frames, clock, wavs / f"{path.stem}.before.wav")
         wav(both.text, frames, clock, wavs / f"{path.stem}.lossy.wav")

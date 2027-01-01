@@ -29,7 +29,7 @@ def test_measure_lists_the_changed_cases(metal_warrior, tmp_path):
 def test_replay_state_is_the_chip_at_the_frame_start(metal_warrior, tmp_path):
     """The state is that of a chip playing the stream to the frame start."""
     args = arguments(tmp_path)
-    tl = S.Timeline(*A.W.capture({"path": str(metal_warrior)}, None, args), A.mm.PAL.clock_hz)
+    tl = S.Timeline(*A.W.capture({"path": str(metal_warrior)}, None, args), A.PAL.clock_hz)
     replay = A.Replay(tl)
     state = replay.state(3)
     assert replay.state(3) == state and replay.state(5) != state

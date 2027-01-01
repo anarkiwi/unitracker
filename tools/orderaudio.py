@@ -14,7 +14,7 @@ import numpy as np
 from pylibresidfp import SID
 from pysidtracker.audio import write_wav
 from pysidtracker.jobs import deadline
-from vagrant_moses import memmap as mm
+from retrochipmap.c64 import PAL
 from vagrant_moses import sidorder as S
 
 import shared
@@ -41,7 +41,7 @@ class Replay:  # pylint: disable=too-few-public-methods
 
 def render(snapshot: bytes, writes: np.ndarray, until: int) -> np.ndarray:
     """The audio of ``writes`` played from a chip restored to ``snapshot`` to ``until``."""
-    sid = SID(clock_hz=mm.PAL.clock_hz, sampling_hz=RATE, method="resample")
+    sid = SID(clock_hz=PAL.clock_hz, sampling_hz=RATE, method="resample")
     sid.restore_state(snapshot)
     return sid.run(writes, until)
 
@@ -60,7 +60,7 @@ def measure(row: dict, hvsc, args) -> dict:
     that frame and the ``args.horizon`` - 1 after it (the same native writes in both)."""
     init, frames = W.capture(row, hvsc, args)
     out, heard = [], set()
-    tl = S.Timeline(init, frames, mm.PAL.clock_hz)
+    tl = S.Timeline(init, frames, PAL.clock_hz)
     replay = Replay(tl) if args.wav else None
     if args.wav:
         args.wav.mkdir(parents=True, exist_ok=True)

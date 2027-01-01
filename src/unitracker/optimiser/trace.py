@@ -76,8 +76,8 @@ def record(text: str, ticks: int | None, every: bool = False) -> Trace:
     routines = {}
 
     class _Compiler(compiler._Compiler):  # pylint: disable=protected-access
-        def call(self, value, cell):
-            fn = super().call(value, cell)
+        def call(self, value, cell, *term):
+            fn = super().call(value, cell, *term)
             if every or type(fn) is Routine:  # pylint: disable=unidiomatic-typecheck
                 routines[fn] = (value, cell)
             return fn

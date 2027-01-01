@@ -8,8 +8,9 @@ import pymusicassembler as ma
 from pymusicassembler import constants as MA
 from pymusicassembler import playspec
 from pymusicassembler.model import InitState, Song
-from pysidtracker import NTSC_CLOCK_HZ, PAL_CLOCK_HZ, parse_sid_header
+from pypsid import parse_sid_header
 
+from unitracker.clock import NTSC_CLOCK_HZ, PAL_CLOCK_HZ
 from unitracker.lift.shared import Refusal
 
 VOICES = MA.VOICES

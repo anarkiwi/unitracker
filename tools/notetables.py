@@ -11,7 +11,9 @@ import math
 from fractions import Fraction
 from pathlib import Path
 
-PAL_HZ = 985248
+from retrochipmap.c64 import PAL
+
+PAL_HZ = PAL.clock_hz
 PHASE = 1 << 24
 A4_HZ = 440
 A4 = 57

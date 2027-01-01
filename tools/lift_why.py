@@ -14,6 +14,7 @@ from pysidtracker import find_format
 from pysidtracker.testing import resolve_tune
 from unitracker_player.compiler import load
 from unitracker_player.player import Player
+from unitracker.clock import NTSC_CLOCK_HZ, PAL_CLOCK_HZ
 from unitracker.lift import goattracker2 as lift
 
 KINDS = ("event", "start", "bind", "stop")
@@ -43,7 +44,9 @@ def spec_trace(raw: bytes, subtune: int, frames: int, names: list) -> list:
     """``[(frame, writes, {name: [per channel byte]})]`` of the spec player."""
     model = decompile_sid(raw, subtune)
     lay = gt2spec.binder(model)(model.memory, 0)
-    player = find_format(raw).spec_player(model, notes=model.header.is_ntsc and 1022727 or 985248)
+    player = find_format(raw).spec_player(
+        model, notes=NTSC_CLOCK_HZ if model.header.is_ntsc else PAL_CLOCK_HZ
+    )
     out = []
     for frame in range(frames):
         writes = player.play_frame()
